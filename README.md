@@ -2,20 +2,25 @@
 
 ## Findings
 
-- OLS slope (which was implemented from scratch): $393.87 in charges (dependent variable) per 1 BMI (independent variable) unit
-- Mean charges: $14,735.41 in the southeast vs $12,346.94 in the southwest
-- 0.52% of claims are over $50,000
+- Gamma regression implemented using the scikit-learn Python machine learning library estimates a 3.03% increase in expected charges per 1-point increase in BMI (ceteris paribus)
+- OLS slope is $393.87 in charges (dependent variable) per 1-point BMI (independent variable) unit (also ceteris paribus). Phase 2 implements OLS from scratch, while the pandas rewrite uses scikit-learn.
+- Highest and lowest mean charges by region: $14,735.41 in the southeast vs $12,346.94 in the southwest
+- 0.52% of claims are over $50,000, representing the tail risk
+
+## Rewrite with external libraries
+
+Since `phase2.py` (and `phase1.py`) were created as part of an assignment for [CSC108](https://utm.calendar.utoronto.ca/course/csc108h5), I expanded the project by incorporating external libraries beyond the scope of the course. Using pandas significantly compacted the script compared to the manual loops in `phase2.py`. The scikit-learn machine learning library is used to run OLS linear regression and Gamma regression.
 
 ## Requirements
 
-- Written entirely in Python 3.11.17
-- Strict adherence to PyTA style
-- No external libraries used
+For the scripts in the folder "pandas analysis", the external libraries pandas and scikit-learn are required.
 
 ## Usage
 
-Ensure `insurance.csv` is in the same directory as `phase1.py` or 'phase2.py', then run the Python script:
+Ensure `insurance.csv` is in the same directory as `phase1.py`, `phase2.py`, or `claims_analysis.py`, then run the Python script:
 
 ```bash
-python phase1.py
-python phase2.py
+python "phase 1\phase1.py"
+python "phase 2\phase2.py"
+python "pandas analysis\claims_analysis.py"
+```
