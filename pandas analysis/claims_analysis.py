@@ -73,7 +73,7 @@ def main() -> None:
     mean_charges_by_region = average_charges_by_region(df)
     smoker_percentages_by_region = percent_smokers_by_region(df)
     ranked_regions = charges_ranked_by_region(df)
-    highest_charge_region = mean_charges_by_region.idxmax()
+    highest_charge_region = ranked_regions[0]
 
     print(f"The percentage of claims greater than $50,000 is approximately {percentage}%")
     print(f"The LinearRegression BMI coefficient (OLS slope) is ${ols_coefficient} per BMI unit.")
