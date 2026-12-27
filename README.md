@@ -11,6 +11,8 @@
 
 Since `phase2.py` (and `phase1.py`) were created as part of an assignment for [CSC108](https://utm.calendar.utoronto.ca/course/csc108h5), I expanded the project by incorporating external libraries beyond the scope of the course. Using pandas significantly compacted the script compared to the manual loops in `phase2.py`. The scikit-learn machine learning library is used to run OLS linear regression and Gamma regression.
 
+Even though `claims_analysis.py` does everything that `phase2.py` does as well as Gamma regression, it is about one third of both the amount of lines and file size of `phase2.py`. This is mostly due to the use of pandas and unittests in a different file rather than doctests in the same file.
+
 ## Requirements
 
 For the scripts in the folder "pandas analysis", the external libraries pandas and scikit-learn are required.
