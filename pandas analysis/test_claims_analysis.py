@@ -10,7 +10,7 @@ class ClaimsAnalysisTests(unittest.TestCase):
             "age": [30, 40, -1],
             "bmi": [20.0, 30.0, 25.0],
             "children": [0, 2, -1],
-            "charges": [1000.0, 60000.0, 2000.0],
+            "charges": [1000.00, 60000.00, 2000.00],
             "smoker": [True, False, True],
             "region": ["southwest", "southeast", "northeast"],
         })
@@ -25,21 +25,21 @@ class ClaimsAnalysisTests(unittest.TestCase):
 
     def test_average_charges_by_region(self):
         result = claims_analysis.average_charges_by_region(self.df)
-        self.assertEqual(result["southwest"], 1000.0)
-        self.assertEqual(result["southeast"], 60000.0)
+        self.assertEqual(result["southwest"], 1000.00)
+        self.assertEqual(result["southeast"], 60000.00)
 
     def test_percent_smokers_by_region(self):
         result = claims_analysis.percent_smokers_by_region(self.df)
-        self.assertEqual(result["southwest"], 100.0)
-        self.assertEqual(result["southeast"], 0.0)
+        self.assertEqual(result["southwest"], 100.00)
+        self.assertEqual(result["southeast"], 0.00)
 
     def test_charges_ranked_by_region(self):
         result = claims_analysis.charges_ranked_by_region(self.df)
         self.assertEqual(result, ["southeast", "northeast", "southwest"])
 
     def test_ols_slope(self):
-        df = pd.DataFrame({"bmi": [20.0, 30.0], "charges": [1000.0, 3000.0]})
-        self.assertEqual(claims_analysis.ols_coefficient_bmi_and_charges(df), 200.0)
+        df = pd.DataFrame({"bmi": [20.0, 30.0], "charges": [1000.00, 3000.00]})
+        self.assertEqual(claims_analysis.ols_coefficient_bmi_and_charges(df), 200.00)
 
 
 if __name__ == "__main__":
