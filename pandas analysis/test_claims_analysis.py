@@ -37,10 +37,14 @@ class ClaimsAnalysisTests(unittest.TestCase):
         result = claims_analysis.charges_ranked_by_region(self.df)
         self.assertEqual(result, ["southeast", "northeast", "southwest"])
 
-    def test_ols_slope(self):
+    def test_ols_coefficient_bmi_and_charges(self):
         df = pd.DataFrame({"bmi": [20.0, 30.0], "charges": [1000.00, 3000.00]})
         self.assertEqual(claims_analysis.ols_coefficient_bmi_and_charges(df), 200.00)
 
+    def test_gamma_regression_coefficient_bmi_and_charges(self):
+        df = pd.DataFrame({"bmi": [20.0, 30.0], "charges": [1000.00, 3000.00]})
+        coef = claims_analysis.gamma_regression_coefficient_bmi_and_charges(df)
+        self.assertIsInstance(coef, float)
 
 if __name__ == "__main__":
     unittest.main()
