@@ -1,4 +1,4 @@
-# [CSC108](https://utm.calendar.utoronto.ca/course/csc108h5): Health Insurance Claim Data Analysis
+# Health Insurance Claim Data Analysis
 
 ## Findings
 
@@ -7,11 +7,13 @@
 - Highest and lowest mean charges by region: $14,735.41 in the southeast vs $12,346.94 in the southwest
 - 0.52% of claims are over $50,000, representing the tail risk
 
-## Rewrite with external libraries
+However, the OLS and Gamma regressions are only correlation in the data and not full causal inference.
 
-Since `phase2.py` (and `phase1.py`) were created as part of an assignment for [CSC108](https://utm.calendar.utoronto.ca/course/csc108h5), I expanded the project by incorporating external libraries beyond the scope of the course. Using pandas significantly compacted the script compared to the manual loops in `phase2.py`. The scikit-learn machine learning library is used to run OLS linear regression and Gamma regression.
+## Project structure and rationale
 
-Even though `claims_analysis.py` does everything that `phase2.py` does as well as Gamma regression, it is about one third of both the amount of lines and file size of `phase2.py`. This is mostly due to the use of pandas and unittests in a different file rather than doctests in the same file.
+The `phase1.py` and `phase2.py` scripts in `csc108_coursework/` were created for [CSC108](https://utm.calendar.utoronto.ca/course/csc108h5). I expanded the project beyond the scope of the course content in `analysis/`, using pandas to simplify the manual loops in `phase2.py` and scikit-learn for OLS and Gamma regression.
+
+`claims_analysis.py` fully reproduces the `phase2.py` and adds Gamma regression, all in about one-third of the lines and file size compared to `phase2.py`. This is primarily due to pandas and keeping the unit tests in a separate file rather than doctests in the same file.
 
 ## Requirements
 
